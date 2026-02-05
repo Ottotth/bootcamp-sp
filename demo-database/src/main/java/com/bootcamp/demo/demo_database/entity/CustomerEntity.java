@@ -1,0 +1,35 @@
+package com.bootcamp.demo.demo_database.entity;
+
+import java.time.LocalDate;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity // Create table in Database
+@Table(name = "customers") // Exact tavle name in MySQL
+@Getter
+public class CustomerEntity {
+  // Entity: Use Java Code to write create Database Table Structure
+
+  @Id // Primary Key
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Setter
+  @Column(name = "c_name", length = 50, nullable = false)
+  private String name;
+
+  @Setter
+  @Column(name = "c_dob")
+  private LocalDate dob;
+  
+  @Setter
+  @Column(name = "c_email", length = 100)
+  private String email;
+  
+}

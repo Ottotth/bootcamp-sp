@@ -1,0 +1,8 @@
+server:
+  port: 8088
+
+external-api:
+  coin:
+    domain: "api.coingecko.com"
+    markets:
+      path: "/api/v3/coins/markets"

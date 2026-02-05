@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-DemoSb001Application<demo-sb001>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.bootcamp.demo.demo_sb001.DemoSb001Application",
+      "projectName": "demo-sb001",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+spring:
+  datasource: 
+    driver-class-name: org.postgresql.Driver
+    url: "jdbc:postgresql://postgres-container:5432/bootcamp_db"
+    username: "postgres"
+    password: "admin1234"
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: redis-container
+      port: 6379
+
+external-api:
+  mtr: 
+    domain: "rt.data.gov.hk"
+    station:
+      path-segment: "v1/transport/mtr"
+      path: "/getSchedule.php"

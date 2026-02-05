@@ -1,0 +1,161 @@
+/* 整體頁面樣式 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: whitesmoke;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1 {
+    color: rgb(53, 53, 53);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+
+/* 按鈕樣式 */
+#refreshButton {
+    background-color: #9535a4;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#refreshButton:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+#refreshButton:active {
+    transform: translateY(0);
+}
+
+/* 狀態訊息 */
+#status {
+    font-size: 12px;
+    margin: 10px 0;
+    color: #333;
+}
+
+/* 搜尋框區域 */
+div label {
+    color: rgb(33, 33, 33);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+#coinSearch {
+    padding: 10px 15px;
+    border: 2px solid #8a8a8a;
+    border-radius: 5px;
+    font-size: 12px;
+    width: 300px;
+    margin: 10px 0;
+    transition: border-color 0.3s ease;
+}
+
+#coinSearch:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+/* 表格樣式 */
+#coinTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    margin: 20px 0;
+}
+
+#coinTable th {
+    background: #764ba2 100%;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#coinTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    font-size: 12px;
+}
+
+#coinTable tbody tr {
+    transition: all 0.3s ease;
+}
+
+#coinTable tbody tr:hover {
+    background-color: #f5f5f5;
+    transform: scale(1.01);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#coinTable tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+#coinTable tbody tr:nth-child(even):hover {
+    background-color: #f0f0f0;
+}
+
+/* 圖片樣式 */
+#coinTable img {
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+/* 測試區域樣式 */
+#coinFilter {
+    padding: 10px 15px;
+    border: 2px solid #000000;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 250px;
+    margin: 20px 10px 20px 0;
+}
+
+#dest {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: #333;
+    display: inline-block;
+    min-width: 200px;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    #coinTable {
+        font-size: 12px;
+    }
+    
+    #coinTable th,
+    #coinTable td {
+        padding: 8px 10px;
+    }
+    
+    #coinSearch,
+    #coinFilter {
+        width: 100%;
+        max-width: 300px;
+    }
+}

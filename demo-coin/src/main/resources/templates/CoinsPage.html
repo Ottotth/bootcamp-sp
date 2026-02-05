@@ -1,0 +1,79 @@
+<!DOCTYPE html> 
+  <head>
+    <title>Coins Page</title>
+    <link rel="stylesheet" th:href="@{/ccs/coinpage.css}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script th:src="@{/ReloadCoinPage.js}"></script>
+  </head>
+  <h1>Coins Information</h1>
+    <body>
+      <button id = "refreshButton" onclick="ReloadCoinPage()">Refresh</button>
+      <div id="status">Click the button to refresh data</div>
+
+      <div>
+        <label>Filter Coins:</label>
+        <input type="text" id="coinSearch" placeholder="Coin Id...">
+      </div>
+
+      <table id = "coinTable">
+          <th>Coin</th>
+          <th>Current Price</th>
+          <th>Price Change Percentage 24h</th>
+          <th>Last Updated</th>
+        <tbody id = "coinBody">
+          <!-- <tr th:each="coin : ${coins}" class="coinRow">
+            <td> <img th:src="${coin.image}" height="50px" alt="Coin Image"/></td>
+            <td th:text="${coin.id}"></td>
+            <td th:text="${coin.symbol}"></td>
+            <td th:text="${coin.name}"></td>
+            <td th:text="${coin.currentPrice}"></td>
+            <td th:text="${coin.marketCap}"></td>
+            <td th:text="${coin.marketCapRank}"></td>
+            <td th:text="${coin.fullyDilutedValuation}"></td>
+            <td th:text="${@valueFormatter.formatDouble(coin.totalVolume)}"></td>
+            <td th:text="${coin.high24h}"></td>
+            <td th:text="${coin.low24h}"></td>
+            <td th:text="${@valueFormatter.formatPercentage(coin.priceChangePercentage24h)}"></td>
+            <td th:text="${coin.lastUpdated}"></td> -->
+          </tr>
+        </tbody>
+      </table>
+
+
+
+      <input type="text" id="coinFilter">
+      <button onclick="updatatext()">Update</button>
+      <p id="dest">Value will update after click</p>
+
+
+      <script>
+        function updatatext() {
+          const inputValue = document.getElementById("coinFilter").value;
+          document.getElementById("dest").innerHTML = inputValue;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+          var coinSearchInput = document.getElementById("coinSearch");
+          ReloadCoinPage();
+
+          // 每 30 秒自動刷新一次
+          // setInterval(ReloadCoinPage, 30000);
+
+          coinSearchInput.addEventListener('input', function() {
+            var inputCoinId = coinSearchInput.value.toUpperCase();
+            var coinRows = document.querySelectorAll(".coinRow");
+            
+            coinRows.forEach(function(coinRow) {
+              var coinSymbol = coinRow.querySelector("td:nth-child(2)").textContent.toUpperCase();
+              var coinName = coinRow.querySelector("td:nth-child(3)").textContent.toUpperCase();
+              if (coinSymbol.indexOf(inputCoinId) > -1 || coinName.indexOf(inputCoinId) > -1) {
+                coinRow.style.display = '';
+              } else {
+                coinRow.style.display = 'none';
+              }
+            });
+          });
+        });
+      </script>
+    </body>
+</html>
